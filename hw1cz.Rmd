@@ -83,3 +83,69 @@ ggsave("temp_vs_time.png", width = 7, height = 4, dpi = 300)
 - 每个代码块右上角会有绿色 ▶️ 按钮；
 - 整体结构大概如下：
 
+
+# Problem 2
+
+### Create the tibble
+
+```{r}
+set.seed(1)
+
+x <- rnorm(1000)
+y <- rnorm(1000)
+logical <- x + y > 0
+numeric <- as.numeric(logical)
+character <- as.character(numeric)
+
+df <- tibble(
+  x = x,
+  y = y,
+  logical = logical,
+  numeric = numeric,
+  character = character
+)
+```
+
+### Description of the dataset
+
+The dataset `df` contains `r nrow(df)` rows and `r ncol(df)` columns.  
+The variable `x` and `y` are numeric random values generated from a standard normal distribution.  
+The variable `logical` is a logical vector that takes the value TRUE when `x + y > 0`.  
+The variable `numeric` converts TRUE/FALSE into 1/0.  
+The variable `character` converts the numeric variable into a character type (“0” or “1”).
+
+### Attempt to add x with different variable types
+
+```{r}
+x + logical
+x + numeric
+# x + character   # 这一行会报错，因为 character 不能参与数值加法
+```
+
+We observe that:
+
+- `x + logical` works because TRUE/FALSE is automatically treated as 1/0 in numeric operations.  
+- `x + numeric` works because both variables are numeric.  
+- `x + character` **does not work** because character data cannot be added to numeric values.  
+  R will return an error indicating non-numeric argument.
+
+### Scatterplots
+
+```{r}
+ggplot(df, aes(x = x, y = logical)) +
+  geom_point()
+
+ggplot(df, aes(x = x, y = numeric)) +
+  geom_point()
+
+ggplot(df, aes(x = x, y = character)) +
+  geom_point()
+```
+
+The first two plots (logical and numeric) are successful:
+
+- TRUE/FALSE can be plotted since R internally converts TRUE → 1 and FALSE → 0.  
+- numeric is already numeric, so plotting works fine.
+
+The plot using the `character` variable **does not work**, because character variables cannot be mapped to a numeric y-axis.
+

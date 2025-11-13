@@ -1,0 +1,85 @@
+---
+title: "p8105_hw1_yourUNI"
+author: "你的名字"
+output:
+  github_document: default
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.width = 7, fig.height = 4, fig.align = "center"
+)
+library(tidyverse)
+library(moderndive)
+set.seed(8105)
+```
+
+
+## Problem 1
+
+这一题我们要使用 `moderndive` 包里的 `early_january_weather` 数据集。  
+我们先看看数据的基本情况。
+
+## Problem 1
+
+这一题我们要使用 `moderndive` 包里的 `early_january_weather` 数据集。  
+我们先看看数据的基本情况。
+
+```{r load-data}
+# 加载数据（这个数据内置在 moderndive 包中）
+data("early_january_weather")
+
+# 用 head() 查看前几行，确认数据内容
+head(early_january_weather)
+```
+
+这个数据包含 `r nrow(early_january_weather)` 行、`r ncol(early_january_weather)` 列。  
+变量包括：`r paste(head(names(early_january_weather), 8), collapse = ", ")` …  
+平均温度是 `r round(mean(early_january_weather$temp, na.rm = TRUE), 1)` °F。
+
+```r
+```{r plot-temp-time, fig.width=7, fig.height=4}
+# 用 ggplot 画图：时间为 x 轴、温度为 y 轴、颜色代表湿度
+ggplot(early_january_weather, aes(x = time_hour, y = temp, color = humid)) +
+  geom_point(alpha = 0.7) +
+  labs(
+    title = "Hourly temperature vs. time (colored by humidity)",
+    x = "Time (hour)",
+    y = "Temperature (°F)",
+    color = "Humidity"
+  ) +
+  theme_minimal()
+
+
+```{r save-plot}
+# 把上面的图保存到本地文件
+ggsave("temp_vs_time.png", width = 7, height = 4, dpi = 300)
+```
+
+**图形解读：**  
+可以看到温度随时间呈现明显的日周期变化：夜间温度低、白天温度高。  
+颜色代表湿度，颜色越深说明湿度越高，通常湿度高的时段对应较低温度。
+
+---
+
+## 🧠 三、你可能注意到的几个细节
+
+| 细节 | 解释 |
+|------|------|
+| 不写 ` ```markdown` | Markdown 是默认格式，直接写文字就行。 |
+| 每个代码块都必须 **有开头和结尾的反引号** | 否则 knit 会报错 “chunk not closed”。 |
+| ` ```r` 是错的 | R Markdown 代码块要写成 ` ```{r 块名}`。 |
+| 空行要保留 | 让 R Markdown 正确识别段落分隔。 |
+
+---
+
+## ✅ 四、改完之后的视觉效果（RStudio中）
+
+- 每个代码块区域是灰色背景；
+- 普通文字是白色；
+- 每个代码块右上角会有绿色 ▶️ 按钮；
+- 整体结构大概如下：
+
